@@ -7,21 +7,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
         primary: {
-          DEFAULT: '#7C5CFF',
-          light: '#9F7AEA',
-          dark: '#6344E0',
+          DEFAULT: '#8C7D6B',
+          light: '#A9927D',
+          dark: '#756755',
         },
         surface: {
           DEFAULT: '#FFFFFF',
-          muted: '#F7F7FB',
+          muted: '#FAF8F5',
+          card: '#FFFFFF',
         },
         text: {
-          primary: '#0F0F1A',
-          secondary: '#5A5A6A',
+          primary: '#3D342B',
+          secondary: '#8A8175',
+          muted: '#A8A19A',
         },
       },
     },

@@ -1,78 +1,50 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-
-const columns = [
-  {
-    title: 'Product',
-    links: ['Home', 'Features', 'About Us'],
-  },
-  {
-    title: 'Support',
-    links: ['Help Center', 'Support', 'FAQs'],
-  },
-  {
-    title: 'Legal',
-    links: ['Privacy Policy', 'Terms of Service', 'Cookie Policy'],
-  },
-];
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
-
   return (
-    <footer
-      ref={ref}
-      className="relative bg-gradient-to-br from-[#7C5CFF] to-[#9F7AEA] text-white overflow-hidden"
-    >
-      {/* Decorative blurs */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/[0.06] rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-white/[0.04] rounded-full blur-3xl" />
+    <footer className="bg-[#8C7D6B] text-white py-16">
+      <div className="max-w-5xl mx-auto px-6 md:px-12">
+        {/* Large Brand */}
+        <div className="text-center mb-16">
+          <Link to="/" className="text-[40px] font-bold tracking-tight text-white inline-block hover:opacity-90 transition-opacity">
+            VisionSpace
+          </Link>
+        </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-24">
-        {/* Big centered brand */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-4xl md:text-6xl font-bold text-center tracking-tight mb-16"
-        >
-          VisionSpace
-        </motion.h2>
+        {/* Links Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left mb-16 max-w-3xl mx-auto">
+          <div>
+            <h4 className="font-bold text-white/50 text-[13px] tracking-widest uppercase mb-6">Product</h4>
+            <ul className="space-y-4">
+              <li><Link to="/" className="text-sm font-medium hover:text-white/70 transition-colors">Home</Link></li>
+              <li><a href="#features-section" className="text-sm font-medium hover:text-white/70 transition-colors">Features</a></li>
+              <li><Link to="/about" className="text-sm font-medium hover:text-white/70 transition-colors">About Us</Link></li>
+            </ul>
+          </div>
 
-        {/* Link columns */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 max-w-xl mx-auto text-center sm:text-left"
-        >
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60 mb-4">
-                {col.title}
-              </h3>
-              <ul className="space-y-3">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm text-white/80 hover:text-white transition-colors duration-200"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </motion.div>
+          <div>
+            <h4 className="font-bold text-white/50 text-[13px] tracking-widest uppercase mb-6">Support</h4>
+            <ul className="space-y-4">
+              <li><a href="#" className="text-sm font-medium hover:text-white/70 transition-colors">Help Center</a></li>
+              <li><a href="#" className="text-sm font-medium hover:text-white/70 transition-colors">Support</a></li>
+              <li><a href="#" className="text-sm font-medium hover:text-white/70 transition-colors">FAQs</a></li>
+            </ul>
+          </div>
 
-        {/* Bottom divider */}
-        <div className="mt-16 pt-8 border-t border-white/10 text-center">
-          <p className="text-sm text-white/50">
-            © {new Date().getFullYear()} VisionSpace. All rights reserved.
+          <div>
+            <h4 className="font-bold text-white/50 text-[13px] tracking-widest uppercase mb-6">Legal</h4>
+            <ul className="space-y-4">
+              <li><a href="#" className="text-sm font-medium hover:text-white/70 transition-colors">Privacy Policy</a></li>
+              <li><a href="#" className="text-sm font-medium hover:text-white/70 transition-colors">Terms of Service</a></li>
+              <li><a href="#" className="text-sm font-medium hover:text-white/70 transition-colors">Cookie Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Divider + Copyright */}
+        <div className="pt-8 border-t border-white/[0.15] text-center">
+          <p className="text-[13px] text-white/50 font-medium">
+            &copy; {new Date().getFullYear()} VisionSpace. All rights reserved.
           </p>
         </div>
       </div>

@@ -22,10 +22,10 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -12 }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
+        exit={{ opacity: 0, y: -16 }}
+        transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
@@ -40,7 +40,6 @@ function AnimatedRoutes() {
 
 export default function App() {
   useEffect(() => {
-    // Seed a demo user so they can login easily based on "this data" request
     const users = JSON.parse(localStorage.getItem('visionspace_users') || '[]');
     if (users.length === 0) {
       const demoUser = {
@@ -56,11 +55,14 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gradient-to-b from-[#F7F7FB] to-white font-sans antialiased">
-        <Navbar />
-        <main>
-          <AnimatedRoutes />
-        </main>
+      <div className="min-h-screen bg-white font-sans antialiased relative">
+        <div className="mesh-gradient-bg" />
+        <div className="relative z-10">
+          <Navbar />
+          <main>
+            <AnimatedRoutes />
+          </main>
+        </div>
       </div>
     </BrowserRouter>
   );
