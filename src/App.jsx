@@ -1,10 +1,19 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import DesignStudio from './pages/Dashboard';
 import MyDesigns from './pages/MyDesigns';
 import Auth from './pages/Auth';
+
+function ProtectedRoute({ children }) {
+  const user = localStorage.getItem('visionspace_currentUser');
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -20,8 +29,8 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
-          <Route path="/dashboard" element={<DesignStudio />} />
-          <Route path="/designs" element={<MyDesigns />} />
+          <Route path="/dashboard" element={<ProtectedRoute><DesignStudio /></ProtectedRoute>} />
+          <Route path="/designs" element={<ProtectedRoute><MyDesigns /></ProtectedRoute>} />
           <Route path="/login" element={<Auth />} />
         </Routes>
       </motion.div>
@@ -30,6 +39,21 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  useEffect(() => {
+    // Seed a demo user so they can login easily based on "this data" request
+    const users = JSON.parse(localStorage.getItem('visionspace_users') || '[]');
+    if (users.length === 0) {
+      const demoUser = {
+        id: 1,
+        name: 'Demo User',
+        email: 'demo@visionspace.com',
+        password: 'password123',
+        createdAt: new Date().toISOString()
+      };
+      localStorage.setItem('visionspace_users', JSON.stringify([demoUser]));
+    }
+  }, []);
+
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-gradient-to-b from-[#F7F7FB] to-white font-sans antialiased">

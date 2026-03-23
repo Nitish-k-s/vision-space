@@ -1,17 +1,35 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-
-const navLinks = [
-  { label: 'Home', path: '/' },
-  { label: 'Design Studio', path: '/dashboard' },
-  { label: 'My Designs', path: '/designs' },
-  { label: 'Login', path: '/login' },
-];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const [currentUser, setCurrentUser] = useState(null);
+
+  // Update navbar if login state changes (using location as a trigger)
+  useEffect(() => {
+    const user = localStorage.getItem('visionspace_currentUser');
+    if (user) {
+      setCurrentUser(JSON.parse(user));
+    } else {
+      setCurrentUser(null);
+    }
+  }, [location]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('visionspace_currentUser');
+    setCurrentUser(null);
+    setMenuOpen(false);
+    navigate('/');
+  };
+
+  const navLinks = [
+    { label: 'Home', path: '/' },
+    { label: 'Design Studio', path: '/dashboard' },
+    { label: 'My Designs', path: '/designs' },
+  ];
 
   return (
     <motion.nav
@@ -25,30 +43,59 @@ export default function Navbar() {
       </Link>
 
       {/* Desktop links */}
-      <ul className="hidden md:flex items-center gap-8">
-        {navLinks.map((link) => {
-          const isActive = location.pathname === link.path;
-          return (
-            <li key={link.label}>
-              <Link
-                to={link.path}
-                className={`relative text-sm font-medium transition-colors duration-300 ${
-                  isActive ? 'text-[#7C5CFF]' : 'text-[#5A5A6A] hover:text-[#7C5CFF]'
-                }`}
+      <div className="hidden md:flex items-center gap-8">
+        <ul className="flex items-center gap-8">
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.path;
+            // Only show main links if logged in, except Home
+            if (!currentUser && link.path !== '/') return null;
+            
+            return (
+              <li key={link.label}>
+                <Link
+                  to={link.path}
+                  className={`relative text-sm font-medium transition-colors duration-300 ${
+                    isActive ? 'text-[#7C5CFF]' : 'text-[#5A5A6A] hover:text-[#7C5CFF]'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="nav-indicator"
+                      className="absolute -bottom-[22px] left-0 right-0 h-[2px] bg-gradient-to-r from-[#7C5CFF] to-[#9F7AEA] rounded-full"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Auth Button */}
+        <div className="flex items-center pl-6 border-l border-gray-200">
+          {currentUser ? (
+            <div className="flex items-center gap-4">
+              <span className="text-sm font-medium text-[#0F0F1A] bg-gray-100 px-3 py-1.5 rounded-full">
+                {currentUser.name}
+              </span>
+              <button
+                onClick={handleLogout}
+                className="text-sm font-semibold text-[#5A5A6A] hover:text-red-500 transition-colors"
               >
-                {link.label}
-                {isActive && (
-                  <motion.div
-                    layoutId="nav-indicator"
-                    className="absolute -bottom-[22px] left-0 right-0 h-[2px] bg-gradient-to-r from-[#7C5CFF] to-[#9F7AEA] rounded-full"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              className="text-sm font-semibold text-white bg-gradient-to-r from-[#7C5CFF] to-[#9F7AEA] px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all"
+            >
+              Log In
+            </Link>
+          )}
+        </div>
+      </div>
 
       {/* Hamburger */}
       <button
@@ -83,6 +130,7 @@ export default function Navbar() {
             <ul className="flex flex-col py-4 px-6 gap-1">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
+                if (!currentUser && link.path !== '/') return null;
                 return (
                   <li key={link.label}>
                     <Link
@@ -97,6 +145,25 @@ export default function Navbar() {
                   </li>
                 );
               })}
+              
+              <li className="pt-4 mt-2 border-t border-gray-100">
+                {currentUser ? (
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left py-3 text-sm font-semibold text-red-500"
+                  >
+                    Sign Out ({currentUser.name})
+                  </button>
+                ) : (
+                  <Link
+                    to="/login"
+                    onClick={() => setMenuOpen(false)}
+                    className="block text-center py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#7C5CFF] to-[#9F7AEA] rounded-xl"
+                  >
+                    Log In
+                  </Link>
+                )}
+              </li>
             </ul>
           </motion.div>
         )}
