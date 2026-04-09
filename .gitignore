@@ -5,6 +5,7 @@
 /model/
 /server/designs.db
 /server/crash.log
+/server/uploads/
 *.log
 /.vscode/
 /dist/
